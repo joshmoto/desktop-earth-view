@@ -7,7 +7,7 @@
 	<key>CFBundleIdentifier</key>
 	<string>com.joshmoto.earthview</string>
 	<key>CFBundleName</key>
-	<string>Earth View</string>
+	<string>Desktop Earth View</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>

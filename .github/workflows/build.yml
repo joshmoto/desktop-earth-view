@@ -1,4 +1,4 @@
-name: Build Earth View
+name: Build Desktop Earth View
 on:
   push:
     branches: [main]
@@ -16,6 +16,6 @@ jobs:
       - run: bash build.sh --universal
       - uses: actions/upload-artifact@v4
         with:
-          name: Earth-View-macOS
-          path: dist/Earth-View.zip
+          name: Desktop-Earth-View-macOS
+          path: dist/Desktop-Earth-View.zip
           if-no-files-found: error

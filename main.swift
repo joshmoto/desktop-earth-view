@@ -28,11 +28,11 @@ final class EarthView: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let icon = NSImage(named: NSImage.Name("EarthTemplate"))
-            ?? NSImage(systemSymbolName: "globe", accessibilityDescription: "Earth View")
+            ?? NSImage(systemSymbolName: "globe", accessibilityDescription: "Desktop Earth View")
         icon?.size = NSSize(width: 18, height: 18)
         icon?.isTemplate = true
         bar.button?.image = icon
-        bar.button?.toolTip = "Earth View"
+        bar.button?.toolTip = "Desktop Earth View"
         bar.menu = menu
         NotificationCenter.default.addObserver(self, selector: #selector(refreshLogin(_:)),
             name: NSMenu.didBeginTrackingNotification, object: menu)
@@ -59,7 +59,7 @@ final class EarthView: NSObject, NSApplicationDelegate {
     func rebuild() {
         menu.removeAllItems()
         menu.autoenablesItems = false
-        add(defaults.string(forKey: "location") ?? "Earth View")
+        add(defaults.string(forKey: "location") ?? "Desktop Earth View")
         if !message.isEmpty { add(message) }
         add(busy ? "Loading…" : "Next Wallpaper", #selector(next)).isEnabled = !busy && !ids.isEmpty
         if let url = current, files.fileExists(atPath: url.path) {
@@ -81,7 +81,7 @@ final class EarthView: NSObject, NSApplicationDelegate {
         let startup = add("Launch at Login", #selector(toggleLogin))
         startup.state = SMAppService.mainApp.status == .enabled ? .on : .off
         add("Login Items Settings…", #selector(login))
-        add("Quit Earth View", #selector(quit)).keyEquivalent = "q"
+        add("Quit Desktop Earth View", #selector(quit)).keyEquivalent = "q"
     }
 
     @objc func displays() {
@@ -142,7 +142,7 @@ final class EarthView: NSObject, NSApplicationDelegate {
             ])
         }
         defaults.set(id, forKey: "photo")
-        defaults.set(photo.geocode?.country ?? "Earth View #\(id)", forKey: "location")
+        defaults.set(photo.geocode?.country ?? "Desktop Earth View #\(id)", forKey: "location")
         defaults.set(photo.attribution, forKey: "credit")
         defaults.set("https://earth.google.com/web/@\(photo.lat),\(photo.lng),0a,15000d,35y,0h,0t,0r", forKey: "link")
         // Retain recent wallpapers and any still in use on connected screens.
@@ -209,7 +209,7 @@ final class EarthView: NSObject, NSApplicationDelegate {
                 try service.register()
                 if service.status == .requiresApproval { login() }
             }
-            message = service.status == .requiresApproval ? "Approve Earth View in Login Items" : ""
+            message = service.status == .requiresApproval ? "Approve Desktop Earth View in Login Items" : ""
         } catch {
             message = "Check Login Items Settings"
             NSApp.presentError(error)

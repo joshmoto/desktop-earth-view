@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
-app="$PWD/dist/Earth View.app"
+app="$PWD/dist/Desktop Earth View.app"
 mkdir -p "$app/Contents/"{MacOS,Resources}
 bin="$app/Contents/MacOS/EarthView"
 compile() {
@@ -54,6 +54,6 @@ fi
 plutil -lint "$app/Contents/Info.plist"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
-ditto -c -k --keepParent "$app" "dist/Earth-View.zip"
-unzip -tq dist/Earth-View.zip
-echo "Built $PWD/dist/Earth-View.zip"
+ditto -c -k --keepParent "$app" "dist/Desktop-Earth-View.zip"
+unzip -tq dist/Desktop-Earth-View.zip
+echo "Built $PWD/dist/Desktop-Earth-View.zip"

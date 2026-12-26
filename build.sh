@@ -11,7 +11,7 @@ if [[ "${1:-}" == --universal ]]; then
     compile arm64 dist/arm64
     compile x86_64 dist/x86_64
     xcrun lipo -create dist/arm64 dist/x86_64 -output "$bin"
-    xcrun lipo -verify_arch arm64 x86_64 "$bin"
+    xcrun lipo "$bin" -verify_arch arm64 x86_64
 else
     compile "$(uname -m)" "$bin"
 fi

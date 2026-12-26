@@ -11,7 +11,14 @@ if [[ "${1:-}" == --universal ]]; then
     compile arm64 dist/arm64
     compile x86_64 dist/x86_64
     xcrun lipo -create dist/arm64 dist/x86_64 -output "$bin"
-    xcrun lipo "$bin" -verify_arch arm64 x86_64
+    archs=$(xcrun lipo -archs "$bin")
+    echo "Architectures: $archs"
+    for arch in arm64 x86_64; do
+        if [[ " $archs " != *" $arch "* ]]; then
+            echo "Missing $arch in universal binary" >&2
+            exit 1
+        fi
+    done
 else
     compile "$(uname -m)" "$bin"
 fi
@@ -20,5 +27,6 @@ cp Info.plist "$app/Contents/"
 plutil -lint "$app/Contents/Info.plist"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
-echo "Built $app"
 ditto -c -k --keepParent "$app" "dist/Earth-View.zip"
+unzip -tq dist/Earth-View.zip
+echo "Built $PWD/dist/Earth-View.zip"
